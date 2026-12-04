@@ -6,13 +6,74 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/03 18:12:48 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/04 19:10:09 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <stdarg.h>
+#include <stdio.h> /* для printf() */
+#include <stdarg.h> /* для va_list, va_start, va_arg, va_end */
+#include <unistd.h> /* для write() */
 
+int	ft_printf(const char *, ...)
+{
+	write(1, ..., ...)
+	// %c
+	// %s
+	// %p
+	// %d
+	// %i
+	// %u
+	// %x
+	// %X
+	// %%
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+void	print(int n, ...)
+{
+	va_list	args;
+
+	va_start(args, n);
+
+	for (int i = 0; i < n; i++)
+	{
+		if (i % 2 == 0)
+		{
+			printf("Integer: %d\n", va_arg(args, int));
+		}
+		else
+		{
+			printf("Float: %.2f\n", va_arg(args, double));
+		}
+	}
+	va_end(args);
+}
+
+int	main()
+{
+	print(4, 10, 3.14, 20, 2.71);
+	return (0);
+}
+*/
+
+
+
+/*
 int	getSum(int n, ...)
 {
 	int	sum;
@@ -40,7 +101,7 @@ int	main()
 
 	return (0);
 }
-
+*/
 
 /*
 void	print(int n, ...)
