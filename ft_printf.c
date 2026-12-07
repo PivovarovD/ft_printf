@@ -6,17 +6,79 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/04 19:10:09 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:28:24 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h> /* для printf() */
-#include <stdarg.h> /* для va_list, va_start, va_arg, va_end */
-#include <unistd.h> /* для write() */
+#include "ft_printf.h"
 
-int	ft_printf(const char *, ...)
+#include <stdio.h> /* для printf() */
+
+// функция printf() возвращает int, т.е общее количество напечатанных символов 
+// или она возвращает -1 при ошибке
+
+// могут пригодится функции: ft_putchar_fd, ft_putstr_fd, ft_strlen
+
+/*
+void	ft_putstr(char *str)
 {
-	write(1, ..., ...)
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
+	// наша функция должна возвращать длину строки
+}
+*/
+
+int	ft_printf(const char *format, ...)
+{
+	int	i;
+	int	count;
+
+	va_list	args;
+	va_start(args, format);
+	
+	i = 0;
+	count = 0;
+	
+	while (format[i] != '\0')
+	{
+		if (format[i] != '%')
+		{
+			write(1, &format[i], 1);
+			count++;
+		}
+		// else if (format[i] == '%')
+		// {
+		// 	if (format[i + 1] == 'c')
+		// 	{
+		// 		ft_printf_char(va_arg(args, int));
+		// 	}
+		// 	if(format[i + 1] == '%')
+		// 	{
+		// 		write(1, "%", 1);
+		// 	}
+		// }
+		i++;
+	}
+
+	va_end(args);
+	
+	return(count);
+	
+	
+
+	
+	
+
+	
+	
+	
+	
 	// %c
 	// %s
 	// %p
@@ -28,6 +90,46 @@ int	ft_printf(const char *, ...)
 	// %%
 }
 
+/*
+static parser ()
+{
+	%
+	
+	va_list *
+	
+	if / else if
+	
+}
+*/
+
+
+
+
+int	main(void)
+{
+	printf("%d\n", ft_printf("Hello world\n"));
+	printf("%d\n", printf("Hello world\n"));
+	
+	// printf("%d\n", ft_printf("%c\n", 'A'));
+	// printf("%d\n", printf("%c\n", 'A'));
+
+	// printf("%d\n", ft_printf("2. Число: %d\n", 88));
+	// printf("%d\n", printf("2. Число: %d\n", 88));
+	
+	// ft_printf("Test\n");
+	// printf("Test\n");
+
+	// printf("%d + %d = %d\n", 2, 3, 5);
+
+	// char *str = NULL;
+	// printf("%s\n", str);
+
+
+	
+	
+
+	
+}
 
 
 
@@ -37,6 +139,7 @@ int	ft_printf(const char *, ...)
 
 
 
+// /////////////
 
 
 
