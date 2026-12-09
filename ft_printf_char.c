@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:46:10 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/07 21:22:55 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:25:17 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,10 @@
 
 int	ft_printf_char(char c)
 {
-	if (write(1, &c, 1) == -1)
-		return (-1);
-	return (1);
+	write(1, &c, 1);
+	return (0);
+	
+	// if (write(1, &c, 1) == -1)
+	// 	return (-1);
+	// return (1);
 }
