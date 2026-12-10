@@ -1,23 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printf_char.c                                   :+:      :+:    :+:   */
+/*   ft_printf_parse.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 19:46:10 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/09 17:25:17 by dpivovar         ###   ########.fr       */
+/*   Created: 2026/12/10 12:40:45 by dpivovar          #+#    #+#             */
+/*   Updated: 2026/12/10 20:30:49 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_printf_char(char c)
+int	ft_parse_printf(char specifier, va_list *args)
 {
-	write(1, &c, 1);
-	return (0);
-	
-	// if (write(1, &c, 1) == -1)
-	// 	return (-1);
-	// return (1);
+	int	print_len;
+
+	print_len = 0;
+	if (specifier == 'c')
+	{
+		print_len += ft_putchar_printf(va_arg(*args, int));
+	}
+	else if (specifier == '%')
+	{
+		write(1, "%", 1);
+	}
+	return (print_len);
 }
+
+	// %c - OK
+	// %% - OK
+	// %s
+	// %p
+	// %d
+	// %i
+	// %u
+	// %x
+	// %X
