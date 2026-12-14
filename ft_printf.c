@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/13 21:15:41 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:55:22 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,13 +59,22 @@ int	main(void)
 	printf("%d\n", printf("%s", ""));
 	printf("%d\n", ft_printf("%s", ""));
 	
+	printf("%d\n", printf("%d\n", 123));
+	printf("%d\n", ft_printf("%d\n", 123));
+
+	printf("%d\n", printf("%d\n", 0));
+	printf("%d\n", ft_printf("%d\n", 0));
+
+	printf("%d\n", printf("%li\n", -2147483648));
+	printf("%d\n", ft_printf("%li\n", -2147483648));
+
 	char *str = NULL;
 	printf("%s\n", str);
 	ft_printf("%s\n", str);
 }
 
-// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c ft_printf_char.c ft_printf_str.c
-
+// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c ft_printf_char.c ft_printf_str.c ft_printf_nbr.c
+// 
 
 
 

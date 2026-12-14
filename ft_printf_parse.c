@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:45 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/13 21:00:14 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:53:37 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,10 @@ int	ft_printf_parse(char specifier, va_list *args)
 	else if (specifier == 's')
 	{
 		print_len += ft_printf_str(va_arg(*args, char *));
+	}
+	else if (specifier == 'd' || specifier == 'i')
+	{
+		print_len += ft_printf_nbr(va_arg(*args, int));
 	}
 	
 	return (print_len);
