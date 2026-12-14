@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:45 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/14 12:53:37 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:27:11 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,18 @@ int	ft_printf_parse(char specifier, va_list *args)
 	{
 		print_len += ft_printf_nbr(va_arg(*args, int));
 	}
-	
+	else if (specifier == 'u')
+	{
+		print_len += ft_printf_unsign(va_arg(*args, unsigned int));
+	}
+	else if (specifier == 'x')
+	{
+		print_len += ft_printf_hex(va_arg(*args, unsigned int), "0123456789abcdef");
+	}
+	else if (specifier == 'X')
+	{
+		print_len += ft_printf_hex(va_arg(*args, unsigned int), "0123456789ABCDEF");
+	}
 	return (print_len);
 }
 

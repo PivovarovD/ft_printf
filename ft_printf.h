@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 21:19:11 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/14 02:07:56 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:34:33 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,7 @@ int	ft_printf_char(char c);
 int	ft_printf_parse(char specifier, va_list *args);
 int	ft_printf_str(char *str);
 int	ft_printf_nbr(int n);
+int	ft_printf_unsign(unsigned int n);
+int	ft_printf_hex(unsigned int n, char *base);
 
 #endif
