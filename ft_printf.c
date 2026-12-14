@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/10 20:32:59 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/13 21:15:41 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,8 @@ int	ft_printf(const char *format, ...)
 		else if (format[i] == '%')
 		{
 			i++;
-			count += ft_parse_printf(format[i], &args);
-			count++;
+			count += ft_printf_parse(format[i], &args);
+			// count++;
 		}
 		i++;
 	}
@@ -55,12 +55,16 @@ int	main(void)
 	
 	printf("%d\n", printf("100%%%%%% ready\n"));
 	printf("%d\n", ft_printf("100%%%%%% ready\n"));
+
+	printf("%d\n", printf("%s", ""));
+	printf("%d\n", ft_printf("%s", ""));
 	
-	// char *str = NULL;
-	// printf("%s\n", str);
+	char *str = NULL;
+	printf("%s\n", str);
+	ft_printf("%s\n", str);
 }
 
-// cc -Wall -Wextra -Werror ft_printf.c ft_parse_printf.c ft_putchar_printf.c
+// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c ft_printf_char.c ft_printf_str.c
 
 
 

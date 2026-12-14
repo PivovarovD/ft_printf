@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 21:19:11 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/10 20:30:35 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:54:35 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@
 # include <unistd.h> /* для write() */
 
 int	ft_printf(const char *, ...);
-int	ft_putchar_printf(char c);
-int	ft_parse_printf(char specifier, va_list *args);
+int	ft_printf_char(char c);
+int	ft_printf_parse(char specifier, va_list *args);
+int	ft_printf_str(char *str);
 
 #endif

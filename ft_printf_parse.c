@@ -6,25 +6,32 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:45 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/10 20:30:49 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/13 21:00:14 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_parse_printf(char specifier, va_list *args)
+int	ft_printf_parse(char specifier, va_list *args)
 {
 	int	print_len;
 
 	print_len = 0;
-	if (specifier == 'c')
+	if (specifier == '%')
 	{
-		print_len += ft_putchar_printf(va_arg(*args, int));
-	}
-	else if (specifier == '%')
+		// write(1, "%", 1);
+		ft_printf_char('%');
+		print_len++;
+	}	
+	else if (specifier == 'c')
 	{
-		write(1, "%", 1);
+		print_len += ft_printf_char(va_arg(*args, int));
 	}
+	else if (specifier == 's')
+	{
+		print_len += ft_printf_str(va_arg(*args, char *));
+	}
+	
 	return (print_len);
 }
 

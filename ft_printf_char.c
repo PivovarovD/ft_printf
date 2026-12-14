@@ -6,18 +6,18 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:46:10 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/10 20:26:15 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/13 19:19:25 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putchar_printf(char c)
+int	ft_printf_char(char c)
 {
 	write(1, &c, 1);
-	return (0);
-	
+	return (1);
+}
+
 	// if (write(1, &c, 1) == -1)
 	// 	return (-1);
 	// return (1);
-}
