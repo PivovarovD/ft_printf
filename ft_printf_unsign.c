@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 21:37:47 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/14 21:54:48 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:13:36 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,7 @@ int	ft_printf_unsign(unsigned int n)
 
 	len = 0;
 	if (n >= 10)
-	{
 		len += ft_printf_unsign(n / 10);
-	}
 	len += ft_printf_char((n % 10) + '0');
 	return (len);
 }

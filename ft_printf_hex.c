@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 22:07:56 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/14 22:16:53 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:13:19 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,7 @@ int	ft_printf_hex(unsigned int n, char *base)
 
 	len = 0;
 	if (n >= 16)
-	{
 		len += ft_printf_hex(n / 16, base);
-	}
 	len += ft_printf_char(base[n % 16]);
 	return (len);
 }

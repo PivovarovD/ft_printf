@@ -6,23 +6,19 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/15 13:50:40 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:14:39 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-#include <stdio.h> /* для printf() */
-
-#include <limits.h> /* для тестирования с INT_MIN */
 
 int	ft_printf(const char *format, ...)
 {
 	int	i;
 	int	count;
 	va_list	args;
+
 	va_start(args, format);
-	
 	i = 0;
 	count = 0;
 	while (format[i] != '\0')
@@ -36,13 +32,15 @@ int	ft_printf(const char *format, ...)
 		{
 			i++;
 			count += ft_printf_parse(format[i], &args);
-			// count++;
 		}
 		i++;
 	}
 	va_end(args);
-	return(count);
+	return (count);
 }
+
+#include <stdio.h> /* для printf() */
+#include <limits.h> /* для тестирования с INT_MIN */
 
 int	main(void)
 {
@@ -106,83 +104,87 @@ int	main(void)
 	printf("%d\n", ft_printf("%i\n", INT_MAX)); // 2147483647
 	*/
 
+	
+	
 	//////
 	
-	printf("%d\n", printf("%u", 0));
-	printf("%d\n", ft_printf("%u", 0));
-
-	printf("%d\n", printf("%u", 10));
-	printf("%d\n", ft_printf("%u", 10));
 	
-	// printf("%d\n", printf("%u\n", 15));
-	// printf("%d\n", ft_printf("%u\n", 15));
-
-	// printf("%d\n", printf("%u\n", 16));
-	// printf("%d\n", ft_printf("%u\n", 16));
-
-	// printf("%d\n", printf("%u\n", 42));
-	// printf("%d\n", ft_printf("%u\n", 42));
-
-	// printf("%d\n", printf("%u\n", 255));
-	// printf("%d\n", ft_printf("%u\n", 255));
-
-	// printf("%d\n", printf("%u\n", UINT_MAX));
-	// printf("%d\n", ft_printf("%u\n", UINT_MAX));
-
-	// printf("%d\n", printf("%u\n", -1));
-	// printf("%d\n", ft_printf("%u\n", -1));
-
 	
+	// printf("%d\n", printf("%u", 0));
+	// printf("%d\n", ft_printf("%u", 0));
 
-	printf("%d\n", printf("%x", 0));
-	printf("%d\n", ft_printf("%x", 0));
-
-	printf("%d\n", printf("%x", 10));
-	printf("%d\n", ft_printf("%x", 10));
+	// printf("%d\n", printf("%u", 10));
+	// printf("%d\n", ft_printf("%u", 10));
 	
-	// printf("%d\n", printf("%x\n", 15));
-	// printf("%d\n", ft_printf("%x\n", 15));
+	// printf("%d\n", printf("%u", 15));
+	// printf("%d\n", ft_printf("%u", 15));
 
-	// printf("%d\n", printf("%x\n", 16));
-	// printf("%d\n", ft_printf("%x\n", 16));
+	// printf("%d\n", printf("%u", 16));
+	// printf("%d\n", ft_printf("%u", 16));
 
-	// printf("%d\n", printf("%x\n", 42));
-	// printf("%d\n", ft_printf("%x\n", 42));
+	// printf("%d\n", printf("%u", 42));
+	// printf("%d\n", ft_printf("%u", 42));
 
-	// printf("%d\n", printf("%x\n", 255));
-	// printf("%d\n", ft_printf("%x\n", 255));
+	// printf("%d\n", printf("%u", 255));
+	// printf("%d\n", ft_printf("%u", 255));
 
-	// printf("%d\n", printf("%x\n", UINT_MAX));
-	// printf("%d\n", ft_printf("%x\n", UINT_MAX));
+	// printf("%d\n", printf("%u", UINT_MAX));
+	// printf("%d\n", ft_printf("%u", UINT_MAX));
 
-	// printf("%d\n", printf("%x\n", -1));
-	// printf("%d\n", ft_printf("%x\n", -1));
+	printf("%d\n", printf("%u", -1));
+	printf("%d\n", ft_printf("%u", -1));
+
 	
 
+	// printf("%d\n", printf("%x", 0));
+	// printf("%d\n", ft_printf("%x", 0));
 
-	printf("%d\n", printf("%X", 0));
-	printf("%d\n", ft_printf("%X", 0));
-
-	printf("%d\n", printf("%X", 10));
-	printf("%d\n", ft_printf("%X", 10));
+	// printf("%d\n", printf("%x", 10));
+	// printf("%d\n", ft_printf("%x", 10));
 	
-	// printf("%d\n", printf("%X\n", 15));
-	// printf("%d\n", ft_printf("%X\n", 15));
+	// printf("%d\n", printf("%x", 15));
+	// printf("%d\n", ft_printf("%x", 15));
 
-	// printf("%d\n", printf("%X\n", 16));
-	// printf("%d\n", ft_printf("%X\n", 16));
+	// printf("%d\n", printf("%x", 16));
+	// printf("%d\n", ft_printf("%x", 16));
 
-	// printf("%d\n", printf("%X\n", 42));
-	// printf("%d\n", ft_printf("%X\n", 42));
+	// printf("%d\n", printf("%x", 42));
+	// printf("%d\n", ft_printf("%x", 42));
 
-	// printf("%d\n", printf("%X\n", 255));
-	// printf("%d\n", ft_printf("%X\n", 255));
+	// printf("%d\n", printf("%x", 255));
+	// printf("%d\n", ft_printf("%x", 255));
 
-	// printf("%d\n", printf("%X\n", UINT_MAX));
-	// printf("%d\n", ft_printf("%X\n", UINT_MAX));
+	// printf("%d\n", printf("%x", UINT_MAX));
+	// printf("%d\n", ft_printf("%x", UINT_MAX));
 
-	// printf("%d\n", printf("%X\n", -1));
-	// printf("%d\n", ft_printf("%X\n", -1));
+	printf("%d\n", printf("%x", -1));
+	printf("%d\n", ft_printf("%x", -1));
+	
+
+
+	// printf("%d\n", printf("%X", 0));
+	// printf("%d\n", ft_printf("%X", 0));
+
+	// printf("%d\n", printf("%X", 10));
+	// printf("%d\n", ft_printf("%X", 10));
+	
+	// printf("%d\n", printf("%X", 15));
+	// printf("%d\n", ft_printf("%X", 15));
+
+	// printf("%d\n", printf("%X", 16));
+	// printf("%d\n", ft_printf("%X", 16));
+
+	// printf("%d\n", printf("%X", 42));
+	// printf("%d\n", ft_printf("%X", 42));
+
+	// printf("%d\n", printf("%X", 255));
+	// printf("%d\n", ft_printf("%X", 255));
+
+	// printf("%d\n", printf("%X", UINT_MAX));
+	// printf("%d\n", ft_printf("%X", UINT_MAX));
+
+	printf("%d\n", printf("%X", -1));
+	printf("%d\n", ft_printf("%X", -1));
 	
 	//////
 
