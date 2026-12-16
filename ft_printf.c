@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/16 09:39:32 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:58:23 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,8 @@ int	main(void)
 	printf("%d\n", ft_printf("Test string\n"));
 	
 	//////
+	
+	Tests for %c:
 	
 	printf("%d\n", printf("One Char: %c\n", 'A'));
 	printf("%d\n", ft_printf("One Char: %c\n", 'A'));
@@ -195,11 +197,43 @@ int	main(void)
 	
 	//////
 
+	// testing %p:
 	
+	int x;
+	x = 42;
+	
+	char *s;
+	s = "Hello";
+	
+	printf("%d\n", printf("%p\n", &x));
+	printf("%d\n", ft_printf("%p\n", &x));
+
+	printf("%d\n", printf("%p\n", s));
+	printf("%d\n", ft_printf("%p\n", s));
+
+	printf("%d\n", printf("%p\n", NULL));
+	printf("%d\n", ft_printf("%p\n", NULL));
+
+	printf("%d\n", printf("%p\n", (void *)1));
+	printf("%d\n", ft_printf("%p\n", (void *)1));
+
+	printf("%d\n", printf("%p\n", (void *)16));
+	printf("%d\n", ft_printf("%p\n", (void *)16));
+
+	printf("%d\n", printf("%p\n", (void *)-16));
+	printf("%d\n", ft_printf("%p\n", (void *)-16));
+
+	printf("%d\n", printf("%p\n", (void *)-1));
+	printf("%d\n", ft_printf("%p\n", (void *)-1));
+
+	printf("%d\n", printf("%p %p %p\n", (void *)101, &x, s));
+	printf("%d\n", ft_printf("%p %p %p\n", (void *)101, &x, s));
+	
+	//////
 	
 }
 
-// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c ft_printf_char.c ft_printf_str.c ft_printf_nbr.c ft_printf_unsign.c ft_printf_hex.c
+// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c ft_printf_char.c ft_printf_str.c ft_printf_nbr.c ft_printf_unsign.c ft_printf_hex.c ft_printf_pointer.c
 
 
 

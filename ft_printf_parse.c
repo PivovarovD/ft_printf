@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:45 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/16 09:42:34 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:13:26 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	ft_printf_parse(char specifier, va_list *args)
 	else if (specifier == 'd' || specifier == 'i')
 		print_len += ft_printf_nbr(va_arg(*args, int));
 	else if (specifier == 'u')
-		print_len += ft_printf_unsign(va_arg(*args, unsigned int));
+		print_len += ft_printf_unsigned(va_arg(*args, unsigned int));
 	else if (specifier == 'x')
 		print_len += ft_printf_hex(va_arg(*args, unsigned int),
 			"0123456789abcdef");
@@ -45,4 +45,4 @@ int	ft_printf_parse(char specifier, va_list *args)
 	// %u - OK
 	// %x - OK
 	// %X - OK
-	// %p 
+	// %p - OK
