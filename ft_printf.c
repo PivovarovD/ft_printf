@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/15 20:14:39 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/16 09:39:32 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,9 +58,12 @@ int	main(void)
 	
 	//////
 	
+	printf("%d\n", printf("101%%\n"));
+	printf("%d\n", ft_printf("101%%\n"));
+	
 	printf("%d\n", printf("100%%%%%% ready\n"));
 	printf("%d\n", ft_printf("100%%%%%% ready\n"));
-
+	
 	//////
 	
 	printf("%d\n", printf("%s", ""));
@@ -68,6 +71,10 @@ int	main(void)
 
 	printf("%d\n", printf("%s\n", "Hello"));
 	printf("%d\n", ft_printf("%s\n", "Hello"));
+
+	// char *str = NULL;
+	// printf("%s\n", str);
+	// ft_printf("%s\n", str);
 	
 	//////
 	
@@ -131,8 +138,8 @@ int	main(void)
 	// printf("%d\n", printf("%u", UINT_MAX));
 	// printf("%d\n", ft_printf("%u", UINT_MAX));
 
-	printf("%d\n", printf("%u", -1));
-	printf("%d\n", ft_printf("%u", -1));
+	// printf("%d\n", printf("%u", -1));
+	// printf("%d\n", ft_printf("%u", -1));
 
 	
 
@@ -157,8 +164,8 @@ int	main(void)
 	// printf("%d\n", printf("%x", UINT_MAX));
 	// printf("%d\n", ft_printf("%x", UINT_MAX));
 
-	printf("%d\n", printf("%x", -1));
-	printf("%d\n", ft_printf("%x", -1));
+	// printf("%d\n", printf("%x", -1));
+	// printf("%d\n", ft_printf("%x", -1));
 	
 
 
@@ -183,15 +190,13 @@ int	main(void)
 	// printf("%d\n", printf("%X", UINT_MAX));
 	// printf("%d\n", ft_printf("%X", UINT_MAX));
 
-	printf("%d\n", printf("%X", -1));
-	printf("%d\n", ft_printf("%X", -1));
+	// printf("%d\n", printf("%X", -1));
+	// printf("%d\n", ft_printf("%X", -1));
 	
 	//////
 
 	
-	// char *str = NULL;
-	// printf("%s\n", str);
-	// ft_printf("%s\n", str);
+	
 }
 
 // cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c ft_printf_char.c ft_printf_str.c ft_printf_nbr.c ft_printf_unsign.c ft_printf_hex.c

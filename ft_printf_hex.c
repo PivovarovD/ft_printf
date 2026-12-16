@@ -6,13 +6,13 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 22:07:56 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/15 20:13:19 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:57:26 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_printf_hex(unsigned int n, char *base)
+int	ft_printf_hex(unsigned long n, char *base)
 {
 	int	len;
 
