@@ -6,17 +6,17 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 21:19:11 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/16 21:16:43 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:05:56 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef	FT_PRINTF
-# define FT_PRINTF
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
 
 # include <stdarg.h> /* для va_list, va_start, va_arg, va_end */
 # include <unistd.h> /* для write() */
 
-int	ft_printf(const char *, ...);
+int	ft_printf(const char *format, ...);
 int	ft_printf_char(char c);
 int	ft_printf_parse(char specifier, va_list *args);
 int	ft_printf_str(char *str);

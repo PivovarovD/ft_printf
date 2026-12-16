@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/16 20:58:23 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:23:24 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	ft_printf(const char *format, ...)
 {
-	int	i;
-	int	count;
+	int		i;
+	int		count;
 	va_list	args;
 
 	va_start(args, format);
@@ -30,6 +30,8 @@ int	ft_printf(const char *format, ...)
 		}
 		else if (format[i] == '%')
 		{
+			if (format[i + 1] == '\0')
+				return (-1);
 			i++;
 			count += ft_printf_parse(format[i], &args);
 		}
@@ -39,12 +41,13 @@ int	ft_printf(const char *format, ...)
 	return (count);
 }
 
-#include <stdio.h> /* для printf() */
-#include <limits.h> /* для тестирования с INT_MIN */
+/*
+#include <stdio.h> // для printf()
+#include <limits.h> // для тестирования с INT_MIN
 
 int	main(void)
 {
-	/*
+	
 	printf("%d\n", printf("Test string\n"));
 	printf("%d\n", ft_printf("Test string\n"));
 	
@@ -111,7 +114,7 @@ int	main(void)
 
 	printf("%d\n", printf("%i\n", INT_MAX));
 	printf("%d\n", ft_printf("%i\n", INT_MAX)); // 2147483647
-	*/
+	
 
 	
 	
@@ -232,21 +235,11 @@ int	main(void)
 	//////
 	
 }
+*/
 
-// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c ft_printf_char.c ft_printf_str.c ft_printf_nbr.c ft_printf_unsign.c ft_printf_hex.c ft_printf_pointer.c
-
-
-
-
-
-
-
-// /////////////
-
-
-
-
-
+// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c 
+// ft_printf_char.c ft_printf_str.c ft_printf_nbr.c 
+// ft_printf_unsign.c ft_printf_hex.c ft_printf_pointer.c
 
 /*
 void	print(int n, ...)
@@ -275,8 +268,6 @@ int	main()
 	return (0);
 }
 */
-
-
 
 /*
 int	getSum(int n, ...)
