@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 09:39:16 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/16 21:14:27 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:31:26 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,10 @@ int	ft_printf_str(char *str)
 	i = 0;
 	if (str == NULL)
 		return (write(1, "(null)", 6));
-	else if (str != NULL)
+	while (str[i] != '\0')
 	{
-		while (str[i] != '\0')
-		{
-			ft_printf_char(str[i]);
-			i++;
-		}
+		ft_printf_char(str[i]);
+		i++;
 	}
 	return (i);
 }

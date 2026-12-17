@@ -6,7 +6,7 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/16 22:23:24 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:00:18 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,11 @@ int	ft_printf(const char *format, ...)
 	int		count;
 	va_list	args;
 
-	va_start(args, format);
+	if (format == NULL)
+		return (-1);
 	i = 0;
 	count = 0;
+	va_start(args, format);
 	while (format[i] != '\0')
 	{
 		if (format[i] != '%')
@@ -31,7 +33,10 @@ int	ft_printf(const char *format, ...)
 		else if (format[i] == '%')
 		{
 			if (format[i + 1] == '\0')
+			{
+				va_end(args);
 				return (-1);
+			}
 			i++;
 			count += ft_printf_parse(format[i], &args);
 		}
@@ -41,7 +46,7 @@ int	ft_printf(const char *format, ...)
 	return (count);
 }
 
-/*
+
 #include <stdio.h> // для printf()
 #include <limits.h> // для тестирования с INT_MIN
 
@@ -50,32 +55,35 @@ int	main(void)
 	
 	printf("%d\n", printf("Test string\n"));
 	printf("%d\n", ft_printf("Test string\n"));
-	
-	//////
-	
-	Tests for %c:
-	
-	printf("%d\n", printf("One Char: %c\n", 'A'));
-	printf("%d\n", ft_printf("One Char: %c\n", 'A'));
 
-	printf("%d\n", printf("Several Chars: %c%c%c\n", '1', '2', '3'));
-	printf("%d\n", ft_printf("Several Chars: %c%c%c\n", '1', '2', '3'));
+	// printf("%d\n", printf(NULL));
+	// printf("%d\n", ft_printf(NULL));
 	
 	//////
 	
-	printf("%d\n", printf("101%%\n"));
-	printf("%d\n", ft_printf("101%%\n"));
+	// Tests for %c:
 	
-	printf("%d\n", printf("100%%%%%% ready\n"));
-	printf("%d\n", ft_printf("100%%%%%% ready\n"));
-	
-	//////
-	
-	printf("%d\n", printf("%s", ""));
-	printf("%d\n", ft_printf("%s", ""));
+	// printf("%d\n", printf("One Char: %c\n", 'A'));
+	// printf("%d\n", ft_printf("One Char: %c\n", 'A'));
 
-	printf("%d\n", printf("%s\n", "Hello"));
-	printf("%d\n", ft_printf("%s\n", "Hello"));
+	// printf("%d\n", printf("Several Chars: %c%c%c\n", '1', '2', '3'));
+	// printf("%d\n", ft_printf("Several Chars: %c%c%c\n", '1', '2', '3'));
+	
+	//////
+	
+	// printf("%d\n", printf("101%%\n"));
+	// printf("%d\n", ft_printf("101%%\n"));
+	
+	// printf("%d\n", printf("100%%%%%% ready\n"));
+	// printf("%d\n", ft_printf("100%%%%%% ready\n"));
+	
+	//////
+	
+	// printf("%d\n", printf("%s", ""));
+	// printf("%d\n", ft_printf("%s", ""));
+
+	// printf("%d\n", printf("%s\n", "Hello"));
+	// printf("%d\n", ft_printf("%s\n", "Hello"));
 
 	// char *str = NULL;
 	// printf("%s\n", str);
@@ -83,37 +91,37 @@ int	main(void)
 	
 	//////
 	
-	printf("%d\n", printf("%d\n", 123));
-	printf("%d\n", ft_printf("%d\n", 123));
+	// printf("%d\n", printf("%d\n", 123));
+	// printf("%d\n", ft_printf("%d\n", 123));
 
-	printf("%d\n", printf("%d\n", 0));
-	printf("%d\n", ft_printf("%d\n", 0));
+	// printf("%d\n", printf("%d\n", 0));
+	// printf("%d\n", ft_printf("%d\n", 0));
 
-	printf("%d\n", printf("%d\n", -256));
-	printf("%d\n", ft_printf("%d\n", -256));
+	// printf("%d\n", printf("%d\n", -256));
+	// printf("%d\n", ft_printf("%d\n", -256));
 
-	printf("%d\n", printf("%d\n", INT_MIN));
-	printf("%d\n", ft_printf("%d\n", INT_MIN)); // -2147483648
+	// printf("%d\n", printf("%d\n", INT_MIN));
+	// printf("%d\n", ft_printf("%d\n", INT_MIN)); // -2147483648
 
-	printf("%d\n", printf("%d\n", INT_MAX));
-	printf("%d\n", ft_printf("%d\n", INT_MAX)); // 2147483647
+	// printf("%d\n", printf("%d\n", INT_MAX));
+	// printf("%d\n", ft_printf("%d\n", INT_MAX)); // 2147483647
 	
 	
 
-	printf("%d\n", printf("%i\n", 123));
-	printf("%d\n", ft_printf("%i\n", 123));
+	// printf("%d\n", printf("%i\n", 123));
+	// printf("%d\n", ft_printf("%i\n", 123));
 
-	printf("%d\n", printf("%i\n", 0));
-	printf("%d\n", ft_printf("%i\n", 0));
+	// printf("%d\n", printf("%i\n", 0));
+	// printf("%d\n", ft_printf("%i\n", 0));
 
-	printf("%d\n", printf("%i\n", -256));
-	printf("%d\n", ft_printf("%i\n", -256));
+	// printf("%d\n", printf("%i\n", -256));
+	// printf("%d\n", ft_printf("%i\n", -256));
 
-	printf("%d\n", printf("%i\n", INT_MIN));
-	printf("%d\n", ft_printf("%i\n", INT_MIN)); // -2147483648
+	// printf("%d\n", printf("%i\n", INT_MIN));
+	// printf("%d\n", ft_printf("%i\n", INT_MIN)); // -2147483648
 
-	printf("%d\n", printf("%i\n", INT_MAX));
-	printf("%d\n", ft_printf("%i\n", INT_MAX)); // 2147483647
+	// printf("%d\n", printf("%i\n", INT_MAX));
+	// printf("%d\n", ft_printf("%i\n", INT_MAX)); // 2147483647
 	
 
 	
@@ -202,44 +210,46 @@ int	main(void)
 
 	// testing %p:
 	
-	int x;
-	x = 42;
+	// int x;
+	// x = 42;
 	
-	char *s;
-	s = "Hello";
+	// char *s;
+	// s = "Hello";
 	
-	printf("%d\n", printf("%p\n", &x));
-	printf("%d\n", ft_printf("%p\n", &x));
+	// printf("%d\n", printf("%p\n", &x));
+	// printf("%d\n", ft_printf("%p\n", &x));
 
-	printf("%d\n", printf("%p\n", s));
-	printf("%d\n", ft_printf("%p\n", s));
+	// printf("%d\n", printf("%p\n", s));
+	// printf("%d\n", ft_printf("%p\n", s));
 
-	printf("%d\n", printf("%p\n", NULL));
-	printf("%d\n", ft_printf("%p\n", NULL));
+	// printf("%d\n", printf("%p\n", NULL));
+	// printf("%d\n", ft_printf("%p\n", NULL));
 
-	printf("%d\n", printf("%p\n", (void *)1));
-	printf("%d\n", ft_printf("%p\n", (void *)1));
+	// printf("%d\n", printf("%p\n", (void *)1));
+	// printf("%d\n", ft_printf("%p\n", (void *)1));
 
-	printf("%d\n", printf("%p\n", (void *)16));
-	printf("%d\n", ft_printf("%p\n", (void *)16));
+	// printf("%d\n", printf("%p\n", (void *)16));
+	// printf("%d\n", ft_printf("%p\n", (void *)16));
 
-	printf("%d\n", printf("%p\n", (void *)-16));
-	printf("%d\n", ft_printf("%p\n", (void *)-16));
+	// printf("%d\n", printf("%p\n", (void *)-16));
+	// printf("%d\n", ft_printf("%p\n", (void *)-16));
 
-	printf("%d\n", printf("%p\n", (void *)-1));
-	printf("%d\n", ft_printf("%p\n", (void *)-1));
+	// printf("%d\n", printf("%p\n", (void *)-1));
+	// printf("%d\n", ft_printf("%p\n", (void *)-1));
 
-	printf("%d\n", printf("%p %p %p\n", (void *)101, &x, s));
-	printf("%d\n", ft_printf("%p %p %p\n", (void *)101, &x, s));
+	// printf("%d\n", printf("%p %p %p\n", (void *)101, &x, s));
+	// printf("%d\n", ft_printf("%p %p %p\n", (void *)101, &x, s));
 	
 	//////
 	
 }
-*/
 
-// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c 
-// ft_printf_char.c ft_printf_str.c ft_printf_nbr.c 
-// ft_printf_unsign.c ft_printf_hex.c ft_printf_pointer.c
+
+// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c ft_printf_char.c ft_printf_str.c ft_printf_nbr.c ft_printf_unsigned.c ft_printf_hex.c ft_printf_pointer.c
+
+
+///////
+
 
 /*
 void	print(int n, ...)
