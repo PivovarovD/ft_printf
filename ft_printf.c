@@ -6,58 +6,95 @@
 /*   By: dpivovar <dpivovar@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:54:01 by dpivovar          #+#    #+#             */
-/*   Updated: 2026/12/17 21:00:18 by dpivovar         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:11:24 by dpivovar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_printf(const char *format, ...)
+static int	ft_printf_parse(char specifier, va_list *args)
+{
+	if (specifier == '%')
+		return (ft_printf_char('%'));
+	else if (specifier == 'c')
+		return (ft_printf_char(va_arg(*args, int)));
+	else if (specifier == 's')
+		return (ft_printf_str(va_arg(*args, char *)));
+	else if (specifier == 'd' || specifier == 'i')
+		return (ft_printf_nbr(va_arg(*args, int)));
+	else if (specifier == 'u')
+		return (ft_printf_unsigned(va_arg(*args, unsigned int)));
+	else if (specifier == 'x')
+		return (ft_printf_hex(va_arg(*args, unsigned int),
+				"0123456789abcdef"));
+	else if (specifier == 'X')
+		return (ft_printf_hex(va_arg(*args, unsigned int),
+				"0123456789ABCDEF"));
+	else if (specifier == 'p')
+		return (ft_printf_pointer(va_arg(*args, void *)));
+	return (0);
+}
+
+static int	ft_printf_checker(const char *format, va_list *args)
 {
 	int		i;
+	int		count;
+	int		res;
+
+	i = 0;
+	count = 0;
+	while (format[i] != '\0')
+	{
+		if (format[i] != '%')
+			res = ft_printf_char(format[i]);
+		else
+		{
+			if (format[i + 1] == '\0')
+				return (-1);
+			i++;
+			res = ft_printf_parse(format[i], args);
+		}
+		if (res < 0)
+			return (-1);
+		count += res;
+		i++;
+	}
+	return (count);
+}
+
+int	ft_printf(const char *format, ...)
+{
 	int		count;
 	va_list	args;
 
 	if (format == NULL)
 		return (-1);
-	i = 0;
-	count = 0;
 	va_start(args, format);
-	while (format[i] != '\0')
-	{
-		if (format[i] != '%')
-		{
-			write(1, &format[i], 1);
-			count++;
-		}
-		else if (format[i] == '%')
-		{
-			if (format[i + 1] == '\0')
-			{
-				va_end(args);
-				return (-1);
-			}
-			i++;
-			count += ft_printf_parse(format[i], &args);
-		}
-		i++;
-	}
+	count = ft_printf_checker(format, &args);
 	va_end(args);
 	return (count);
 }
 
-
+/*
 #include <stdio.h> // для printf()
 #include <limits.h> // для тестирования с INT_MIN
 
 int	main(void)
 {
 	
-	printf("%d\n", printf("Test string\n"));
-	printf("%d\n", ft_printf("Test string\n"));
+	// printf("%d\n", printf("Test string\n"));
+	// printf("%d\n", ft_printf("Test string\n"));
 
 	// printf("%d\n", printf(NULL));
 	// printf("%d\n", ft_printf(NULL));
+
+	// char *str = "Test %";
+	// printf("%d\n", printf("%s", str)); // ???
+	// printf("%d\n", ft_printf("%s", str)); // ???
+
+	// printf("%d\n", printf("hello %z")); // ???
+	// printf("%d\n", ft_printf("hello %z")); // ???
+	
 	
 	//////
 	
@@ -76,6 +113,7 @@ int	main(void)
 	
 	// printf("%d\n", printf("100%%%%%% ready\n"));
 	// printf("%d\n", ft_printf("100%%%%%% ready\n"));
+
 	
 	//////
 	
@@ -243,14 +281,11 @@ int	main(void)
 	//////
 	
 }
+*/
 
-
-// cc -Wall -Wextra -Werror ft_printf.c ft_printf_parse.c ft_printf_char.c ft_printf_str.c ft_printf_nbr.c ft_printf_unsigned.c ft_printf_hex.c ft_printf_pointer.c
-
-
+// cc -Wall -Wextra -Werror ft_printf.c ft_printf_char.c ft_printf_str.c 
+// ft_printf_nbr.c ft_printf_unsigned.c ft_printf_hex.c ft_printf_pointer.c
 ///////
-
-
 /*
 void	print(int n, ...)
 {
