@@ -4,416 +4,359 @@
 
 ## Description
 
-In this project, I implement my own version of `printf()` from the C standard library, `ft_printf()`, to understand how the original function works under the hood.
+This project recreates the core functionality of the standard C library function `printf()` as `ft_printf()`. Its main purpose is to gain a practical understanding of formatted output and **variadic functions** in C.
 
-One of the main concepts explored is **variadic functions**, which accept a variable number of arguments. Each variadic function defines its own way of knowing how many arguments it received and of which types: in `ft_printf()`, this is determined at runtime from the conversion specifiers in the format string.
+Variadic functions accept a variable number of arguments whose count and types are not fixed at compile time. In `ft_printf()`, the format string acts as the blueprint at runtime: each conversion specifier tells the function what type of argument to read next and how to display it.
 
-The implementation reproduces the main behaviors of the original function, following the requirements of the **mandatory part** of the 42 project and complying with the 42 **Norm**.
+This implementation covers the **mandatory part** of the 42 project and complies with the 42 **Norm**.
 
 ## Table of Contents
 
-* [Function Overview](#function-overview)
-
-  * [Prototype](#prototype)
-
-  * [Parameters](#parameters)
-
-  * [Return Value](#return-value)
-
-  * [Supported Conversions](#supported-conversions)
-
-  * [Special Cases](#special-cases)
-
-  * [Limitations](#limitations)
-
-* [Algorithm and Data Structures](#algorithm-and-data-structures)
-
-  * [Algorithm Overview](#algorithm-overview)
-
-  * [Recursive Number Conversion](#recursive-number-conversion)
-
-  * [Output and Error Handling](#output-and-error-handling)
-
-  * [Variadic Arguments with va_list](#variadic-arguments-with-va_list)
-
-  * [Base Strings for Hexadecimal Conversion](#base-strings-for-hexadecimal-conversion)
-
-  * [String Traversal](#string-traversal)
-
-  * [Memory Management](#memory-management)
-
-* [Instructions](#instructions)
-
-  * [Requirements](#requirements)
-
-  * [Compilation](#compilation)
-
-  * [Installation](#installation)
-
-  * [Usage](#usage)
-
-* [Resources](#resources)
-
-  * [Documentation and References](#documentation-and-references)
-
-  * [AI Usage](#ai-usage)
+- [Function Overview](#function-overview)
+  - [Prototype](#prototype)
+  - [Parameters](#parameters)
+  - [Return Value](#return-value)
+  - [Supported Conversions](#supported-conversions)
+  - [Special Cases](#special-cases)
+  - [Limitations](#limitations)
+- [Algorithm and Data Structures](#algorithm-and-data-structures)
+  - [Algorithm Overview](#algorithm-overview)
+  - [Recursive Number Conversion](#recursive-number-conversion)
+  - [Output and Error Handling](#output-and-error-handling)
+  - [Variadic Arguments with `va_list`](#variadic-arguments-with-va_list)
+  - [Hexadecimal Base Strings](#hexadecimal-base-strings)
+  - [String Traversal](#string-traversal)
+  - [Memory Management](#memory-management)
+- [Instructions](#instructions)
+  - [Requirements](#requirements)
+  - [Compilation](#compilation)
+  - [Installation](#installation)
+  - [Usage](#usage)
+- [Resources](#resources)
+  - [Documentation and References](#documentation-and-references)
+  - [AI Usage](#ai-usage)
 
 ## Function Overview
 
 ### Prototype
 
-```
+```c
 int	ft_printf(const char *format, ...);
-
 ```
 
 ### Parameters
 
-The function takes two kinds of parameters:
-
-* `const char *format` — a pointer to a format string whose characters cannot be modified through this pointer. It contains literal text to print and conversion specifiers that determine how the additional arguments are interpreted.
-
-* `...` — the variable arguments, whose number and types depend on the specifiers in `format`.
+- `const char *format` — a pointer to a null-terminated, read-only format string containing literal text and conversion specifiers that describe how the remaining arguments should be formatted.
+- `...` — a variable list of arguments matching the conversion specifiers inside `format`.
 
 ### Return Value
 
-* **On success** — the total number of characters printed.
+- **On success** — the total number of characters written to standard output.
+- **On error** — `-1`, which happens when:
+  - `format` is `NULL`.
+  - A trailing `%` appears right before the null terminator (`'\0'`).
+  - Any underlying `write()` call fails and returns a negative value.
 
-* **On error** — `-1`, in the following cases:
-
-  * `format` is `NULL`.
-
-  * A trailing lone `%` appears at the end of `format` (`format[i + 1] == '\0'`).
-
-  * A call to `write()` fails (returns `< 0`).
-
-**Note:** Because output is not buffered, a write error or a trailing `%` can occur after part of the output has already been printed. Those characters remain in standard output even though the function returns `-1`.
+**Note:** Because output is written directly without buffering, if a write error occurs mid-string, any characters already sent to standard output remain printed even though the function returns `-1`.
 
 ### Supported Conversions
 
-`ft_printf()` supports the following conversion specifiers:
+`ft_printf()` handles the following mandatory conversions:
 
-| Specifier | Description | 
-| ----- | ----- | 
-| `%c` | Prints a single character. | 
-| `%s` | Prints a string. | 
-| `%p` | Prints a pointer address in lowercase hexadecimal, prefixed with `0x`. | 
-| `%d` / `%i` | Prints a signed decimal integer. | 
-| `%u` | Prints an unsigned decimal integer. | 
-| `%x` | Prints an unsigned integer in lowercase hexadecimal. | 
-| `%X` | Prints an unsigned integer in uppercase hexadecimal. | 
-| `%%` | Prints a percent sign (`%`). | 
+| Specifier | Description |
+| --- | --- |
+| `%c` | Outputs a single character. |
+| `%s` | Outputs a null-terminated string. |
+| `%p` | Outputs a pointer address in lowercase hexadecimal, prefixed with `0x`. |
+| `%d` / `%i` | Outputs a signed base-10 integer. |
+| `%u` | Outputs an unsigned base-10 integer. |
+| `%x` | Outputs an unsigned integer in lowercase hexadecimal. |
+| `%X` | Outputs an unsigned integer in uppercase hexadecimal. |
+| `%%` | Outputs a literal percent sign (`%`). |
 
 ### Special Cases
 
 #### `NULL` String (`%s`)
 
-When a `NULL` pointer is passed to `%s`, the implementation prints `(null)` using `write(1, "(null)", 6)`.
+If a `NULL` pointer is passed for `%s`, `ft_printf_str()` writes `(null)` directly using `write(1, "(null)", 6)`.
 
 **Example:**
-
-```
+```c
 #include "ft_printf.h"
 
 int	main(void)
 {
-	char	*name;
+	char	*label;
 
-	name = NULL;
-	ft_printf("Name: %s\n", name);
+	label = NULL;
+	ft_printf("Status: %s\n", label);
 	return (0);
 }
-
 ```
 
 **Output:**
-
-```
-Name: (null)
-
+```text
+Status: (null)
 ```
 
 #### `NULL` Pointer (`%p`)
 
-When a `NULL` pointer is passed to `%p`, the implementation prints `(nil)` using `write(1, "(nil)", 5)`.
+If a `NULL` pointer is passed for `%p`, `ft_printf_pointer()` writes `(nil)` directly using `write(1, "(nil)", 5)`.
 
 **Example:**
-
-```
+```c
 #include "ft_printf.h"
 
 int	main(void)
 {
-	ft_printf("Address: %p\n", NULL);
+	void	*ref;
+
+	ref = NULL;
+	ft_printf("Ref: %p\n", ref);
 	return (0);
 }
-
 ```
 
 **Output:**
-
-```
-Address: (nil)
-
+```text
+Ref: (nil)
 ```
 
-**Note:** These behaviors for `NULL` strings and pointers follow the conventions of the glibc `printf()` used as the reference on the 42 campus. They may differ in other C standard library implementations.
+**Note:** Printing `(null)` and `(nil)` matches the behavior of glibc's `printf()` on Linux, which is commonly used as the reference implementation. Other C standard libraries may format `NULL` values differently.
 
 ### Limitations
 
-The bonus part was not implemented, so the following features are not supported:
+The bonus section is not implemented, so the following features are not supported:
 
-* Formatting flags (`-`, `0`, `#`, `+`, and space).
+- Conversion flags (`-`, `0`, `#`, `+`, and space).
+- Minimum field width.
+- Precision.
 
-* Minimum field width.
-
-* Precision.
-
-In addition, as required by the subject, the buffer management of the original `printf()` is not implemented.
+As specified by the subject, this version also does not implement the internal buffering of the standard `printf()`.
 
 ## Algorithm and Data Structures
 
 ### Algorithm Overview
 
-`ft_printf()` uses a **sequential traversal**: it reads the format string character by character in a single pass.
+`ft_printf()` performs a single-pass, left-to-right scan of the format string. To keep each function short and readable (and within the 42 Norm's 25-line limit), the core logic in `ft_printf.c` is divided into three functions, while the actual conversion routines live in separate `.c` files:
 
-The work is split across focused functions to keep the code modular, readable, and compliant with the 42 Norm (25-line function limit):
+| Function | Responsibility |
+| --- | --- |
+| `ft_printf()` | Validates `format != NULL`, manages `va_start()` and `va_end()` in a single place, and delegates scanning to `ft_printf_checker()`. |
+| `ft_printf_checker()` *(static)* | Loops through `format` using an integer index, handles regular characters and `%` sequences, checks for errors, and accumulates the character count. |
+| `ft_printf_parse()` *(static)* | Dispatches a specifier character to the corresponding helper function and returns the number of characters printed (or `-1` on error, `0` if unrecognized). |
+| `ft_printf_char()` | Writes a single character to file descriptor `1` via `write()`. |
 
-| Function | File | Responsibility | 
-| ----- | ----- | ----- | 
-| `ft_printf()` | `ft_printf.c` | Validates `format != NULL`, manages `va_start()` / `va_end()`, and returns the final count or `-1`. | 
-| `ft_printf_checker()` | `ft_printf.c` (static) | Loops through `format`, dispatches regular characters and `%` specifiers, checks for errors, and accumulates `count`. | 
-| `ft_printf_parse()` | `ft_printf.c` (static) | Matches a conversion specifier, reads the next argument via `va_arg()`, and calls the corresponding helper. | 
-| `ft_printf_char()` | `ft_printf_char.c` | Writes a single character to stdout with `write()`. | 
-| `ft_printf_str()` | `ft_printf_str.c` | Writes a string (or `(null)` if `NULL`). | 
-| `ft_printf_nbr()` | `ft_printf_nbr.c` | Prints a signed decimal integer recursively. | 
-| `ft_printf_unsigned()` | `ft_printf_unsigned.c` | Prints an unsigned decimal integer recursively. | 
-| `ft_printf_hex()` | `ft_printf_hex.c` | Prints an unsigned integer in hexadecimal using a provided base string. | 
-| `ft_printf_pointer()` | `ft_printf_pointer.c` | Prints a pointer address as `0x` + lowercase hex (or `(nil)` if `NULL`). | 
+During each iteration of `ft_printf_checker()`:
 
-Inside `ft_printf_checker()`, the string is scanned using an index `i`:
+1. **Regular character (`format[i] != '%'`)** — passes the character to `ft_printf_char()`.
+2. **Percent sign at end of string (`format[i + 1] == '\0'`)** — stops immediately and returns `-1` so `ft_printf()` can cleanly call `va_end()` and return `-1`.
+3. **Conversion sequence** — advances the index (`i++`) to the specifier and calls `ft_printf_parse(format[i], args)`.
+   - If the specifier matches one of `%`, `c`, `s`, `d`, `i`, `u`, `x`, `X`, or `p`, the corresponding helper is invoked and its return value is forwarded directly.
+   - If the specifier is unrecognized, `ft_printf_parse()` prints nothing and returns `0` (in ISO C, unknown conversion specifiers are undefined behavior).
 
-1. **Regular character** (`format[i] != '%'`) — calls `ft_printf_char(format[i])`.
-
-2. **Conversion specifier** (`format[i] == '%'`):
-
-   * If the next character is `'\0'` (trailing `%`), returns `-1` immediately so `ft_printf()` can call `va_end()` and return `-1`.
-
-   * Otherwise advances `i` and calls `ft_printf_parse(format[i], args)`.
-
-3. **Unknown specifier** — if `specifier` does not match any supported conversion in `ft_printf_parse()`, the function returns `0` without printing anything or consuming an argument. (The ISO C standard classifies invalid conversion specifications as undefined behavior.)
-
-After each iteration, if `res < 0`, `ft_printf_checker()` returns `-1` immediately; otherwise it adds `res` to `count` and advances `i`.
+After each step, if the returned value is negative (`res < 0`), `ft_printf_checker()` stops and returns `-1`. Otherwise, it adds `res` to `count` and moves to the next character.
 
 ### Recursive Number Conversion
 
 **Functions:** `ft_printf_nbr()`, `ft_printf_unsigned()`, and `ft_printf_hex()`.
 
-To print integers in decimal or hexadecimal from left to right (starting with the most significant digit), the implementation uses **recursion**:
+Numeric conversions are implemented recursively so that digits are printed from most significant to least significant without allocating a buffer.
 
-* `ft_printf_nbr()` — converts signed integers to base 10. It copies `int n` into a `long nbr` before negating negative values so that `INT_MIN` (`-2147483648`) does not overflow.
+Each call divides the number by its base (`10` or `16`) until a single digit remains. As the call stack unwinds, each frame outputs `n % base` in the right order:
 
-* `ft_printf_unsigned()` — converts `unsigned int` values to base 10.
+- `ft_printf_nbr()` — prints signed decimal integers. It copies the `int` argument into a `long` variable before negating negative values, safely avoiding signed overflow on `INT_MIN` (`-2147483648`).
+- `ft_printf_unsigned()` — prints unsigned base-10 integers.
+- `ft_printf_hex()` — prints base-16 values using the `base` string provided by the caller. Because the parameter is `unsigned long`, the same function handles both 32-bit `unsigned int` values (`%x`, `%X`) and pointer addresses (`%p`).
 
-* `ft_printf_hex()` — converts `unsigned long` values to base 16 using a base lookup string passed by the caller. Using `unsigned long` lets the same function handle both 32-bit `unsigned int` (`%x`, `%X`) and 64-bit pointer addresses (`%p`).
+**Example with `4709` in base 10:**
+```text
+Recursive calls (dividing down):
+4709 / 10 = 470
+ 470 / 10 = 47
+  47 / 10 = 4
 
-**Example with `1234` in base 10:**
-
-```
-Recursive calls:
-
-1234 / 10 = 123
- 123 / 10 = 12
-  12 / 10 = 1
-
-Returning from the calls:
-
-   1 % 10 = 1
-  12 % 10 = 2
- 123 % 10 = 3
-1234 % 10 = 4
-
+Unwinding (printing remainders):
+   4 % 10 = 4
+  47 % 10 = 7
+ 470 % 10 = 0
+4709 % 10 = 9
 ```
 
 **Output:**
-
-```
-1234
-
+```text
+4709
 ```
 
 #### Why recursion?
 
-* Keeps the code concise and easy to read.
-
-* Avoids allocating temporary buffers or using `malloc()` / `free()`.
-
-* Uses very few local variables, helping each function stay within the 42 Norm.
+- Keeps the conversion logic concise and easy to follow.
+- Requires no temporary character buffer.
+- Avoids heap allocation (`malloc()` / `free()`).
+- Uses very few local variables, which helps satisfy the 42 Norm.
 
 #### Recursion Depth
 
-Assuming 32-bit `int` / `unsigned int` and 64-bit pointers:
+Assuming 32-bit `int` / `unsigned int` and 64-bit `unsigned long` pointers, the call stack depth is strictly bounded:
 
-| Conversion | Function | Maximum calls | 
-| ----- | ----- | ----- | 
-| `%d` / `%i` | `ft_printf_nbr()` | 10 | 
-| `%u` | `ft_printf_unsigned()` | 10 | 
-| `%x` / `%X` | `ft_printf_hex()` | 8 | 
-| `%p` | `ft_printf_hex()` | 16 | 
-
-The recursion depth is small and strictly bounded by the size of the numeric types.
+| Conversion | Function | Maximum depth |
+| --- | --- | --- |
+| `%d` / `%i` | `ft_printf_nbr()` | 10 |
+| `%u` | `ft_printf_unsigned()` | 10 |
+| `%x` / `%X` | `ft_printf_hex()` | 8 |
+| `%p` | `ft_printf_hex()` | 16 |
 
 ### Output and Error Handling
 
-Every `write()` call in the project is checked for failure (`< 0`):
+**Functions:** `ft_printf_char()`, `ft_printf_str()`, `ft_printf_nbr()`, `ft_printf_unsigned()`, `ft_printf_hex()`, `ft_printf_pointer()`, `ft_printf_checker()`, and `ft_printf()`.
 
-* **`ft_printf_char()`** writes a single character with `write(1, &c, 1)` and returns `-1` on error or `1` on success.
+All single-character output goes through `ft_printf_char()`, which writes to file descriptor `1` (standard output) and converts any negative return value from `write()` into `-1`:
 
-* **`ft_printf_str()`** checks each `ft_printf_char()` call inside its loop and returns `-1` immediately if any write fails. For `NULL`, it returns the result of `write(1, "(null)", 6)`.
+```c
+int	ft_printf_char(char c)
+{
+	if (write(1, &c, 1) < 0)
+		return (-1);
+	return (1);
+}
+```
 
-* **`ft_printf_pointer()`** returns `write(1, "(nil)", 5)` for `NULL`. Otherwise it checks both `write(1, "0x", 2)` and `ft_printf_hex()` for `< 0`.
+For fixed literal strings, `ft_printf_str()` and `ft_printf_pointer()` call `write()` directly for `(null)`, `(nil)`, and the `0x` prefix. Every helper checks the return value of its inner calls:
 
-* **Recursive functions (`ft_printf_nbr`, `ft_printf_unsigned`, `ft_printf_hex`)** save the return value of recursive calls in `res` so they can detect `-1` and propagate it up the call stack. For single-character outputs via `ft_printf_char()`, the return value is known to be `1` on success, so they check `< 0` directly and increment `len++`.
+- **Fixed-length calls** (`ft_printf_char()`): because a successful call always writes exactly `1` character, the caller only checks `if (ft_printf_char(...) < 0) return (-1);` and then increments `len++` (or `i++`).
+- **Variable-length calls** (recursive calls, `write(1, "0x", 2)`, and `ft_printf_parse()`): the return value is stored in a local `res` variable, checked against `res < 0`, and then added to the running total (`len += res` / `count += res`).
 
-* **`ft_printf()`** centralizes `va_start()` and `va_end()`. Whenever `ft_printf_checker()` returns `-1`, `ft_printf()` always calls `va_end(args)` before returning `-1`.
+If any write fails, `-1` propagates all the way back to `ft_printf()`, which closes the `va_list` with `va_end(args)` in one centralized place and returns `-1`.
+
+#### Performance Note
+
+Writing one character at a time triggers one `write()` system call per character. That is slower than the buffered output of standard `printf()`, but it keeps the implementation straightforward and guarantees immediate error propagation.
 
 ### Variadic Arguments with `va_list`
 
 **Functions:** `ft_printf()`, `ft_printf_checker()`, and `ft_printf_parse()`.
 
-Variable arguments are managed with `<stdarg.h>`:
+Variable arguments are managed with the `<stdarg.h>` interface:
 
-* `va_start(args, format)` — initializes `args` right after the last fixed parameter (`format`).
+- `va_start(args, format)` — initializes `args` right after the last named parameter (`format`), executed only after confirming `format != NULL`.
+- `va_arg(*args, type)` — retrieves the next argument with the expected type and advances the cursor. For `%c`, `int` is used because of C's default argument promotions.
+- `va_end(args)` — cleans up the argument list.
 
-* `va_arg(*args, type)` — retrieves the next argument with the expected type (including `int` for `%c`, due to default argument promotions in C) and advances the reading position.
+`ft_printf()` owns both `va_start()` and `va_end()`. It passes the address `&args` (`va_list *`) to `ft_printf_checker()`, which forwards that same pointer `args` to `ft_printf_parse()`.
 
-* `va_end(args)` — cleans up `args` before returning.
+#### Why pass `va_list *` instead of `va_list`?
 
-`ft_printf()` validates `if (format == NULL)` **before** calling `va_start()`, ensuring `va_start()` is never called without a matching `va_end()`. The address `&args` (`va_list *`) is passed to `ft_printf_checker()` and forwarded to `ft_printf_parse()` so all functions share and advance the exact same argument state across all platforms.
+Passing a pointer guarantees that `va_arg(*args, ...)` always advances the **original** `va_list` inside `ft_printf()`, rather than a local copy. This avoids platform-dependent bugs across architectures where `va_list` is implemented differently.
 
-### Base Strings for Hexadecimal Conversion
+### Hexadecimal Base Strings
 
 **Functions:** `ft_printf_parse()`, `ft_printf_pointer()`, and `ft_printf_hex()`.
 
-Hexadecimal conversion uses base strings as **lookup tables**, indexing them with `n % 16`:
+Hexadecimal formatting uses base lookup strings passed straight to `ft_printf_hex()`:
 
-* Lowercase (`%x` and `%p`): `"0123456789abcdef"`
+- `"0123456789abcdef"` — passed by `ft_printf_parse()` for `%x` and by `ft_printf_pointer()` for `%p`.
+- `"0123456789ABCDEF"` — passed by `ft_printf_parse()` for `%X`.
 
-* Uppercase (`%X`): `"0123456789ABCDEF"`
+Using `% 16` as an index into `base` maps every remainder (`0`–`15`) directly to its hexadecimal character, allowing one shared function to handle lowercase, uppercase, and pointer addresses without duplicating logic.
 
-This allows a single `ft_printf_hex()` function to handle `%x`, `%X`, and `%p` without duplicating conversion logic.
-
-**Example with `3054` in base 16:**
-
-```
+**Example with `673` in base 16:**
+```text
 Recursive calls:
+673 / 16 = 42
+ 42 / 16 = 2
 
-3054 / 16 = 190
- 190 / 16 = 11
-
-Returning from the calls:
-
-  11 % 16 = 11 -> 'b'
- 190 % 16 = 14 -> 'e'
-3054 % 16 = 14 -> 'e'
-
+Unwinding:
+  2 % 16 = 2  -> '2'
+ 42 % 16 = 10 -> 'a'
+673 % 16 = 1  -> '1'
 ```
 
 **Output:**
-
-```
-bee
-
+```text
+2a1
 ```
 
 ### String Traversal
 
-Strings are traversed in place using an index `i`, without copying or modifying them:
+**Functions:** `ft_printf_checker()` and `ft_printf_str()`.
 
-* `ft_printf_checker()` iterates over `format` with `i`, incrementing an extra time when reading a specifier after `%`.
+Strings are read in place using integer indices (`i`) without copying or modifying the input:
 
-* `ft_printf_str()` iterates over `str` with `i`, counting printed characters as it goes.
+- `ft_printf_checker()` scans `format[i]` until `'\0'`, checking `format[i + 1]` when it encounters `'%'`.
+- `ft_printf_str()` iterates through `str[i]` until `'\0'`, printing one character at a time and returning `i` as the total count.
 
 ### Memory Management
 
-The project uses **no dynamic memory allocation** (`malloc` / `free`). All operations rely on local stack variables, `va_list`, and bounded recursion, preventing memory leaks and allocation failures.
+No dynamic memory allocation (`malloc()` / `free()`) is used anywhere in the project. Everything operates on local stack variables, the variadic argument list, and bounded recursion frames, eliminating heap allocation failures and memory leaks.
 
 ## Instructions
 
 ### Requirements
 
-* `cc` — a C compiler (Clang or GCC).
-
-* `make` — build automation tool.
-
-* `ar` — archiver used to create the static library `libftprintf.a`.
+- `cc` — C compiler (Clang or GCC).
+- `make` — build automation tool.
+- `ar` — archiver used to create the static library.
 
 ### Compilation
 
-From the root directory of the repository, run:
+From the root of the repository, run:
 
-```
+```sh
 make
-
 ```
 
-This compiles all source files with `-Wall -Wextra -Werror` and creates the static library `libftprintf.a`.
+This compiles all source files with `-Wall -Wextra -Werror` and archives them into `libftprintf.a`.
 
 Available `Makefile` targets:
 
-| Command | Description | 
-| ----- | ----- | 
-| `make` or `make all` | Compiles the library (`libftprintf.a`). | 
-| `make clean` | Removes object files (`.o`). | 
-| `make fclean` | Removes object files (`.o`) and `libftprintf.a`. | 
-| `make re` | Rebuilds the library from scratch. | 
+| Command | Description |
+| --- | --- |
+| `make` or `make all` | Builds `libftprintf.a`. |
+| `make clean` | Deletes object files (`.o`). |
+| `make fclean` | Deletes object files (`.o`) and `libftprintf.a`. |
+| `make re` | Runs `fclean` followed by `all` to rebuild from scratch. |
 
 ### Installation
 
-No installation is required. `libftprintf.a` is a static library linked directly into your C program at compile time.
+No installation is needed. Link `libftprintf.a` directly when compiling your program.
 
 ### Usage
 
-Include `ft_printf.h` in your source file (for example, `main.c`):
+Include `ft_printf.h` in your source file. For example, `main.c`:
 
-```
+```c
 #include "ft_printf.h"
 
 int	main(void)
 {
 	int	len;
 
-	len = ft_printf("Hi %s, you are %d years old\n", "Ana", 20);
-	ft_printf("Hex: %x / %X | Unsigned: %u | Percent: %%\n", 3054, 3054, 4294967295u);
-	ft_printf("Pointer: %p | NULL string: %s\n", NULL, NULL);
-	ft_printf("The first line has %d characters.\n", len);
+	len = ft_printf("Player: %s | Score: %d\n", "Leo", -42);
+	ft_printf("Hex: %x / %X | Max u: %u | Done: 100%%\n", 673, 673, 4294967295u);
+	ft_printf("Null str: %s | Null ptr: %p\n", NULL, NULL);
+	ft_printf("Line 1 length: %d\n", len);
 	return (0);
 }
-
 ```
 
-Compile and link with `libftprintf.a` from the repository root:
+Compile and link `main.c` with `libftprintf.a` (assuming all files are in the project root):
 
-```
-cc -Wall -Wextra -Werror -I. main.c libftprintf.a -o example
-
+```sh
+cc -Wall -Wextra -Werror -I. main.c libftprintf.a -o test_printf
 ```
 
 Run the executable:
 
-```
-./example
-
+```sh
+./test_printf
 ```
 
 **Output:**
-
-```
-Hi Ana, you are 20 years old
-Hex: bee / BEE | Unsigned: 4294967295 | Percent: %
-Pointer: (nil) | NULL string: (null)
-The first line has 29 characters.
-
+```text
+Player: Leo | Score: -42
+Hex: 2a1 / 2A1 | Max u: 4294967295 | Done: 100%
+Null str: (null) | Null ptr: (nil)
+Line 1 length: 25
 ```
 
 ## Resources
@@ -422,24 +365,17 @@ The first line has 29 characters.
 
 #### Official Documentation
 
-* **Linux Manual Pages**:
+- **Manual Pages** — consulted for specifications, return values, and edge cases:
+  - `man 3 printf` — formatting behavior, conversions, and return values.
+  - `man 2 write` — system call semantics and error handling.
+  - `man 3 stdarg` — `va_list`, `va_start`, `va_arg`, and `va_end`.
+- **42 Documentation** — the project subject (mandatory requirements) and the 42 Norm (style and structure rules).
 
-  * `man 3 printf` — behavior, conversion specifiers, and return values of `printf()`.
+#### Online References
 
-  * `man 3p fprintf` — POSIX specification of the `printf()` family.
-
-  * `man 2 write` — behavior, return values, and error handling of `write()`.
-
-  * `man 3 stdarg` — usage of `va_list`, `va_start`, `va_arg`, and `va_end`.
-
-* **42 Documentation** — project subject requirements and the 42 Norm.
-
-#### Articles and Online References
-
-* [Variadic Functions in C — GeeksforGeeks](https://www.geeksforgeeks.org/c/variadic-functions-in-c/)
-
-* [Variadic functions — cppreference](https://cppreference.com/c/variadic)
+- [Variadic Functions in C — GeeksforGeeks](https://www.geeksforgeeks.org/c/variadic-functions-in-c/)
+- [Variadic functions — cppreference](https://cppreference.com/c/variadic)
 
 ### AI Usage
 
-I used Gemini as a tutor to better understand variadic functions (`va_list`, passing by pointer), error propagation for `write()`, recursion, and Norminette refactoring.
+I used Gemini as a tutor to understand how variadic functions and `va_list` pointers work in C, review my implementation, plan error propagation for `write()` failures, and ensure compliance with the 42 Norm.
